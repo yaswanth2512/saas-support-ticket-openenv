@@ -186,8 +186,8 @@ Required environment variables:
 
 - `API_BASE_URL` with default `https://api.openai.com/v1`
 - `MODEL_NAME` with default `gpt-4.1-mini`
-- `HF_TOKEN` mandatory for submission compatibility
-- `OPENAI_API_KEY` accepted as a fallback for local compatibility
+- `HF_TOKEN` mandatory with no default
+- `LOCAL_IMAGE_NAME` optional and only relevant for `from_docker_image()` workflows; this project does not use it
 
 Run:
 
