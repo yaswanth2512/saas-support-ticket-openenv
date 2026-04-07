@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.pip-cache/
+.tmp/
+.uv-cache/
+.venv/
+venv/
+saas_support_ticket_openenv.egg-info/
