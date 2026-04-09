@@ -54,7 +54,8 @@ class SupportTicketGrader:
             overshoot = min(step_count - task.ideal_steps, max(task.max_steps - task.ideal_steps, 1))
             score += max(0.0, 0.02 * (1.0 - overshoot / max(task.max_steps - task.ideal_steps, 1)))
 
-        return round(min(max(score, 0.0), 1.0), 4)
+        bounded = min(max(score, 0.001), 0.999)
+        return round(bounded, 4)
 
     def _score_response(self, task: TaskSpec, response_text: str) -> float:
         if not response_text:
