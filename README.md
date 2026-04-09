@@ -199,7 +199,7 @@ The script evaluates all three tasks in one run and prints exactly:
 
 - One `[START]` line
 - One `[STEP]` line per environment step
-- One `[END]` line in the format `success=<true|false> steps=<n> rewards=<r1,r2,...,rn>`
+- One `[END]` line in the format `success=<true|false> steps=<n> score=<0.00> rewards=<r1,r2,...,rn>`
 
 ## Baseline Scores
 

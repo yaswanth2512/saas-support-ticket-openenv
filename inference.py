@@ -196,6 +196,7 @@ def run_episode(task_name: str) -> None:
     rewards: list[float] = []
     success = False
     step_number = 0
+    score = 0.001
     print(f"[START] task={task_name} env={env.env_name} model={MODEL_NAME}")
     try:
         observation = env.reset(task_name=task_name)
@@ -206,13 +207,15 @@ def run_episode(task_name: str) -> None:
             observation, reward, done, _info = env.step(action)
             rewards.append(reward)
             print(_format_step(step_number, action.model_dump_json(exclude_none=True), reward, done, observation.last_action_error))
-        success = env.grade() >= 0.85
+        score = max(min(env.grade(), 0.999), 0.001)
+        success = score >= 0.85
     except Exception:
         success = False
+        score = 0.001
     finally:
         env.close()
         reward_str = ",".join(f"{value:.2f}" for value in rewards)
-        print(f"[END] success={str(success).lower()} steps={step_number} rewards={reward_str}")
+        print(f"[END] success={str(success).lower()} steps={step_number} score={score:.2f} rewards={reward_str}")
 
 
 if __name__ == "__main__":
